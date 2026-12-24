@@ -44,7 +44,7 @@
   <releases>
     <release version="5.0.1" date="2026-12-24">
       <description>
-        <p>Sound fixes: the best lossless copy of a song plays when you have several, better sound when YouTube refuses its best format, and a little more treble on 48 kHz sound cards.</p>
+        <p>No more crash on songs with Japanese lyrics, new sound presets, songs dragged onto playlists, smoother lists and dialogs, and fixes for casting, live radio and lossless files.</p>
       </description>
       <url type="details">https://github.com/tonieninja/zenith-player/releases/tag/v5.0.1</url>
     </release>
