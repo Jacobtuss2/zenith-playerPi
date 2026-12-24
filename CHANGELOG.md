@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 5.0.1 (2026-12-24)
 
 - lossless: when you have a song in several files, the one with the best quality plays, ALAC in .m4a counts too, and a copy that is only in the cloud or on a disconnected drive is skipped
 - when YouTube refuses the best Opus, the next pick is AAC at 129 kb/s, and "stable volume" copies come last
