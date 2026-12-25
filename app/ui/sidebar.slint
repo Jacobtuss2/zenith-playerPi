@@ -93,6 +93,10 @@ component NavItem inherits Rectangle {
     property <length> b: framed && !bare ? 1px : 0;
     // tryb ikon: padding 12 px dookoła i bez napisu
     height: (Nav.icons ? icon-size + 24px : max(icon-size, fs * 1.33) + 2 * pad-y) + 2 * b;
+    animate height {
+        duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
+        easing: Theme.ease-glide;
+    }
     min-width: Nav.icons ? icon-size + 24px + 2 * b : 0;
     border-radius: skin == "coral" ? 6px : 12px * Theme.round;
     border-width: b;
@@ -141,6 +145,10 @@ component NavItem inherits Rectangle {
     // jedna kolumna 22 px dla ikon menu, playlist i dołu paska, z ramką czy bez
     property <length> slot-x: pl + (bare ? 0 : 1px);
     property <length> icon-x: Nav.icons ? (root.width - icon-size) / 2 : slot-x + (22px - icon-size) / 2;
+    animate icon-x {
+        duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
+        easing: Theme.ease-glide;
+    }
     Rectangle {
         visible: root.has-cover;
         x: icon-x;
@@ -166,11 +174,20 @@ component NavItem inherits Rectangle {
         colorize: skin == "coral" ? Theme.accent-1 : ink;
         animate colorize { duration: Theme.dur(200ms); }
     }
-    if !Nav.icons: Text {
+    Text {
+        opacity: Nav.icons ? 0 : 1;
+        animate opacity {
+            duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 180ms);
+            easing: Theme.ease-out;
+        }
         x: slot-x + 22px + (skin == "pixel" ? 8px : 12px);
         // wielkie litery kroju stoją 1 px poniżej środka wiersza, a ikona obok dokładnie na nim
         y: (parent.height - self.height) / 2 - (Theme.look == "mono" ? 0 : 1px);
         width: max(0, parent.width - self.x - b - pr - (root.menu && root.hover ? 28px : 0));
+        animate width {
+            duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
+            easing: Theme.ease-glide;
+        }
         text: root.label;
         font-size: fs;
         font-weight: Theme.fw-semi;
@@ -434,6 +451,10 @@ component SideBody inherits Rectangle {
         mouse-drag-pan-enabled: false;
         // krok wierszy playlist w skórkach liczony z ich odstępów
         property <length> row-h: Nav.icons ? 44px : skin == "coral" ? 34px : skin == "fjord" ? 37px : skin == "pixel" ? 32px : 40px;
+        animate row-h {
+            duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
+            easing: Theme.ease-glide;
+        }
         viewport-height: Pls.n * self.row-h + Pls.px;
         for r in Pls.rows: Rectangle {
             y: r.n * pls.row-h + r.px;

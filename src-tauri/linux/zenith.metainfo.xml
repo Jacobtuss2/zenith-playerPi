@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.zenithplayer.desktop</id>
-  <name>Zenith Player</name>
+  <id>com.zenithplayer.qa</id>
+  <name>Zenith Sidebar Test</name>
   <summary>Music player with synced lyrics, crossfade and plugins</summary>
   <summary xml:lang="pl">Odtwarzacz muzyki z synchronizowanymi tekstami, crossfade i wtyczkami</summary>
   <metadata_license>CC0-1.0</metadata_license>
@@ -13,7 +13,7 @@
     <p>Zenith Player is an unofficial desktop app for YouTube Music with its own audio engine. It keeps playing from the tray with the window closed, shows synced lyrics from several sources, and has a 15-band equalizer, crossfade, a mini player, a lyrics overlay, a phone remote and more, 40 optional features you switch on when you need them.</p>
     <p>Zenith Player is not affiliated with Google or YouTube.</p>
   </description>
-  <launchable type="desktop-id">Zenith.desktop</launchable>
+  <launchable type="desktop-id">zenith-sidebar-test.desktop</launchable>
   <url type="homepage">https://zenithplayer.me/</url>
   <url type="bugtracker">https://github.com/tonieninja/zenith-player/issues</url>
   <url type="faq">https://github.com/tonieninja/zenith-player/blob/main/docs/TROUBLESHOOTING.md</url>

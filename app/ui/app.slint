@@ -437,7 +437,7 @@ export component AppWindow inherits Window {
     }
     changed height => { Theme.win-h = self.height; }
     changed icons => { Nav.icons = self.icons; Brand.needed(); }
-    changed sidebar-w => { Brand.needed(); }
+    changed sidebar-w-target => { Brand.needed(); }
     property <bool> modal: Pm.open || Form.open || LibDlg.open || Mv.open || Onb.open || RadioMany.open || Lic.open || Pick.open || Studio.open;
     // każde okno ma swój bit, więc przejście robi też to otwarte nad innym albo zamiast niego
     property <int> layers: (Pm.open ? 1 : 0) + (Pm.open && Pm.confirm ? 2 : 0) + (Form.open ? 4 : 0) + (LibDlg.open ? 8 : 0)
@@ -456,7 +456,14 @@ export component AppWindow inherits Window {
     // tam, gdzie przejść nie robi kompozytor, strona z listą rozjaśnia się w całości
     out property <float> fresh: Pages.gone ? 0 : 1;
     animate fresh { duration: Pages.gone || Theme.veils ? 0ms : Theme.dur(220ms); easing: Theme.ease-out; }
-    in property <length> sidebar-w: Theme.stage ? 0px : icons ? 80px : clamp(self.width * 18%, 220px, 280px);
+    // The target stays public for the logo renderer; the visible width is a private animated property.
+    out property <length> sidebar-w-target: Theme.stage ? 0px : icons ? 80px : clamp(self.width * 18%, 220px, 280px);
+    property <length> sidebar-w-animated: sidebar-w-target;
+    animate sidebar-w-animated {
+        duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
+        easing: Theme.ease-glide;
+    }
+    out property <length> sidebar-w: sidebar-w-animated;
     // odstęp pod paskiem odtwarzacza: ukryty panel systemu nie zasłania przycisków
     in property <length> panel-gap;
     in property <length> player-h: clamp(self.height * 9%, 80px, 108px) + root.panel-gap;

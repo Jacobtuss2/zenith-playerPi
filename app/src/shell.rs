@@ -221,6 +221,7 @@ pub fn install(w: &AppWindow) {
     w.global::<Tr>()
         .on_get(|key, _rev| zp::i18n::current().get(&key).into());
     let nav = w.global::<Nav>();
+    nav.set_compositor_sidebar(cfg!(windows));
     nav.set_collapsed(prefs::value(COLLAPSED_KEY).as_deref() == Some("1"));
     let weak = w.as_weak();
     // kontekst Slinta powstaje dopiero z pętlą zdarzeń

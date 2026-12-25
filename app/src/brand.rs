@@ -69,7 +69,7 @@ pub fn render(w: &AppWindow) {
     let (sw, sh) = (shot.width() as usize, shot.height() as usize);
     let alpha: Vec<f32> = shot.as_slice().iter().map(|p| p.a as f32 / 255.0).collect();
     // pudełko logo: wnętrze paska bocznego (16 px z boków), napis od 12 px albo na środku w trybie ikon
-    let box_w = w.get_sidebar_w() - 32.0;
+    let box_w = w.get_sidebar_w_target() - 32.0;
     let text_x = if icons { (box_w - text_w) / 2.0 } else { 12.0 };
     let pad = ((SIGMA * 3.0 + SHADOW_Y) * scale).ceil() as usize;
     let (ow, oh) = (sw + 2 * pad, sh + 2 * pad);

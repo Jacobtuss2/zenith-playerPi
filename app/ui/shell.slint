@@ -12,6 +12,8 @@ export global Nav {
     in property <bool> can-back;
     in property <int> forward-depth;
     in property <bool> collapsed;
+    // Windows animates the sidebar with its compositor; other platforms animate the layout.
+    in property <bool> compositor-sidebar: false;
     // tryb ikon: zwinięty pasek albo okno węższe niż 769 px; ustawia AppWindow
     in-out property <bool> icons;
     in property <bool> has-taste;

@@ -104,8 +104,8 @@
         "desktopTemplate": "linux/zenith.desktop",
         "postInstallScript": "linux/postinst.sh",
         "files": {
-          "/usr/share/metainfo/com.zenithplayer.desktop.metainfo.xml": "linux/zenith.metainfo.xml",
-          "/usr/lib/udev/rules.d/70-zenith-dualsense.rules": "linux/70-zenith-dualsense.rules"
+          "/usr/share/metainfo/com.zenithplayer.qa.metainfo.xml": "linux/zenith.metainfo.xml",
+          "/usr/lib/udev/rules.d/70-zenith-sidebar-test-dualsense.rules": "linux/70-zenith-dualsense.rules"
         },
         "depends": [
           "libwebkit2gtk-4.1-0",
