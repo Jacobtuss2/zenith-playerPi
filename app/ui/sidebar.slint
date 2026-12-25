@@ -77,6 +77,8 @@ component NavItem inherits Rectangle {
     in property <bool> enabled: true;
     in property <length> icon-size: 22px;
     in property <length> font-size: 14px;
+    // Playlist rows skip geometry tweens: the Linux software renderer otherwise relayouts every row per frame.
+    in property <bool> smooth-geometry: true;
     in property <length> pad-left: 20px;
     in property <length> pad-right: 16px;
     callback clicked();
@@ -94,7 +96,7 @@ component NavItem inherits Rectangle {
     // tryb ikon: padding 12 px dookoła i bez napisu
     height: (Nav.icons ? icon-size + 24px : max(icon-size, fs * 1.33) + 2 * pad-y) + 2 * b;
     animate height {
-        duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
+        duration: Theme.dur((!root.smooth-geometry || Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
         easing: Theme.ease-glide;
     }
     min-width: Nav.icons ? icon-size + 24px + 2 * b : 0;
@@ -184,11 +186,7 @@ component NavItem inherits Rectangle {
         // wielkie litery kroju stoją 1 px poniżej środka wiersza, a ikona obok dokładnie na nim
         y: (parent.height - self.height) / 2 - (Theme.look == "mono" ? 0 : 1px);
         width: max(0, parent.width - self.x - b - pr - (root.menu && root.hover ? 28px : 0));
-        animate width {
-            duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
-            easing: Theme.ease-glide;
-        }
-        text: root.label;
+            text: root.label;
         font-size: fs;
         font-weight: Theme.fw-semi;
         color: ink;
@@ -451,10 +449,6 @@ component SideBody inherits Rectangle {
         mouse-drag-pan-enabled: false;
         // krok wierszy playlist w skórkach liczony z ich odstępów
         property <length> row-h: Nav.icons ? 44px : skin == "coral" ? 34px : skin == "fjord" ? 37px : skin == "pixel" ? 32px : 40px;
-        animate row-h {
-            duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
-            easing: Theme.ease-glide;
-        }
         viewport-height: Pls.n * self.row-h + Pls.px;
         for r in Pls.rows: Rectangle {
             y: r.n * pls.row-h + r.px;
@@ -485,6 +479,7 @@ component SideBody inherits Rectangle {
                 background: Theme.ink-a(0.08);
             }
             item := NavItem {
+                smooth-geometry: false;
                 visible: r.kind != "rule";
                 x: r.indent && !Nav.icons ? 33px : 0;
                 width: parent.width - self.x;
@@ -594,12 +589,14 @@ export component Sidebar inherits Rectangle {
     out property <TourRect> plug-rect: body.plug-rect;
     property <string> skin: Theme.skin;
     property <bool> plain: skin == "" && Theme.glass == 0;
+    in property <bool> moving;
     // przezroczyste okno: --bar z kryciem 0,6 · --glass-fill; skórki mają płaskie --bar, pixel wklęsłe --bg
     background: Theme.glass > 0 ? Theme.bar.with-alpha(Theme.glass * 0.6) : skin == "pixel" ? Theme.bg
         : skin != "" ? Theme.bar : @linear-gradient(180deg, Theme.bar.with-alpha(0.97) 0%, Theme.bg.with-alpha(0.99) 100%);
-    drop-shadow-offset-x: plain ? 4px : 0;
-    drop-shadow-blur: plain ? 24px : 0;
-    drop-shadow-color: #000000.with-alpha(plain ? 0.3 * Theme.shade : 0);
+    // Avoid repeatedly rasterizing a large software-renderer blur while the sidebar is moving.
+    drop-shadow-offset-x: plain && !root.moving ? 4px : 0;
+    drop-shadow-blur: plain && !root.moving ? 24px : 0;
+    drop-shadow-color: #000000.with-alpha(plain && !root.moving ? 0.3 * Theme.shade : 0);
 
     // do 660 px wysokości przewija się cały pasek, inaczej menu nachodzi na dolne przyciski
     Flickable {
