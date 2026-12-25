@@ -460,8 +460,8 @@ export component AppWindow inherits Window {
     out property <length> sidebar-w-target: Theme.stage ? 0px : icons ? 80px : clamp(self.width * 18%, 220px, 280px);
     property <length> sidebar-w-animated: sidebar-w-target;
     animate sidebar-w-animated {
-        duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
-        easing: Theme.ease-glide;
+        duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 220ms);
+        easing: Theme.ease-out;
     }
     out property <length> sidebar-w: sidebar-w-animated;
     // odstęp pod paskiem odtwarzacza: ukryty panel systemu nie zasłania przycisków
@@ -536,12 +536,14 @@ export component AppWindow inherits Window {
     property <length> gap: Theme.skin == "pixel" ? 4px : 0;
     // skórka pixel kładzie na brzegach ramkę 6 px, a od paska bocznego 10 px, i zakrywała pasek przewijania
     property <length> view-x: root.sidebar-w + 2.5 * root.gap;
+    // Keep page content at its final width during the sidebar slide; only its position moves each frame.
+    property <length> view-layout-x: root.sidebar-w-target + 2.5 * root.gap;
     property <length> view-y: Theme.titlebar-h + 1.5 * root.gap;
     // przypięta kolejka stoi obok treści; węższe okno zostawiłoby widokom mniej niż 549 px, które mają w oknie 769 px
     out property <length> dock-w: Queue.open && Queue.pinned && !Theme.cinema && self.width >= Queue.dock-from ? 380px : 0;
     // szerokość okna, z której widoki liczą swój układ, bez przypiętej kolejki
     property <length> page-w: self.width - self.dock-w;
-    property <length> view-w: root.page-w - root.view-x - 1.5 * root.gap;
+    property <length> view-w: root.page-w - root.view-layout-x - 1.5 * root.gap;
     property <length> view-h: root.height - root.view-y - root.player-h - 1.5 * root.gap;
     out property <[length]> fx-box: fx.visible ? [fx.x, fx.y, fx.width, fx.height] : [];
     out property <[length]> find-box: [bar.search-x, bar.search-bottom - 39px, bar.search-w, 39px];
@@ -674,6 +676,7 @@ export component AppWindow inherits Window {
         // pixel: kolumny w szczelinach 4 px, pasek odtwarzacza w ścianie 2 px kolumny treści
         side := Sidebar {
             visible: !Theme.stage;
+            moving: root.sidebar-w != root.sidebar-w-target;
             x: root.gap;
             y: Theme.titlebar-h + root.gap;
             width: root.sidebar-w;
@@ -687,14 +690,14 @@ export component AppWindow inherits Window {
             y: root.height - root.player-h - 1.5 * root.gap + down;
             opacity: Theme.idle && Theme.cinema ? 0 : 1;
             animate opacity { duration: Theme.dur(350ms); easing: Theme.ease-out; }
-            width: root.width - root.sidebar-w - 4 * root.gap;
+            width: root.width - root.sidebar-w-target - 4 * root.gap;
             height: root.player-h - root.panel-gap;
             vw: root.width;
         }
         if root.panel-gap > 0: Rectangle {
             x: root.sidebar-w + 2.5 * root.gap;
             y: root.height - root.panel-gap - 1.5 * root.gap;
-            width: root.width - root.sidebar-w - 4 * root.gap;
+            width: root.width - root.sidebar-w-target - 4 * root.gap;
             height: root.panel-gap;
             background: Theme.bg-low;
         }
