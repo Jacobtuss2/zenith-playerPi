@@ -64,7 +64,7 @@ jobs:
       - name: Package isolated QA build
         run: |
           pnpm tauri bundle --bundles deb \
-            --config '{"productName":"Zenith Sidebar Test","mainBinaryName":"zenith-sidebar-test","identifier":"com.zenithplayer.qa","bundle":{"createUpdaterArtifacts":false,"plugins":{"updater":{"endpoints":[]}}}}'
+            --config '{"productName":"Zenith Sidebar Test","mainBinaryName":"zenith-sidebar-test","identifier":"com.zenithplayer.qa","bundle":{"createUpdaterArtifacts":false},"plugins":{"updater":{"endpoints":[]}}}'
 
           DEB="$(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb' -print -quit)"
           test -n "$DEB"
