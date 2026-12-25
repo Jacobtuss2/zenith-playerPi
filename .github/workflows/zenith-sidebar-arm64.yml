@@ -63,6 +63,12 @@ jobs:
 
       - name: Package isolated QA build
         run: |
+          # Cargo keeps the upstream target name; Tauri's QA config expects this
+          # side-by-side executable name. Copy the already-built ARM64 binary.
+          test -x src-tauri/target/release/zenith-player
+          cp src-tauri/target/release/zenith-player \
+            src-tauri/target/release/zenith-sidebar-test
+
           pnpm tauri bundle --bundles deb \
             --config '{"productName":"Zenith Sidebar Test","mainBinaryName":"zenith-sidebar-test","identifier":"com.zenithplayer.qa","bundle":{"createUpdaterArtifacts":false},"plugins":{"updater":{"endpoints":[]}}}'
 
