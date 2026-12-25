@@ -148,7 +148,7 @@ component NavItem inherits Rectangle {
     property <length> slot-x: pl + (bare ? 0 : 1px);
     property <length> icon-x: Nav.icons ? (root.width - icon-size) / 2 : slot-x + (22px - icon-size) / 2;
     animate icon-x {
-        duration: Theme.dur((Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
+        duration: Theme.dur((!root.smooth-geometry || Nav.compositor-sidebar || Theme.still) ? 0ms : 280ms);
         easing: Theme.ease-glide;
     }
     Rectangle {
